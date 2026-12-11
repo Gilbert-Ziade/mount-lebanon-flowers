@@ -35,14 +35,27 @@ class FlowersController
         ]);
     }
 
-    /** GET /api/v1/flowers/{slug} */
+    /** GET /api/v1/flowers/{slug} : one flower, with who added each image */
     public function show(string $slug): void
     {
         $flower = Flower::findBySlug($slug);
         if ($flower === null) {
             Response::json(['error' => 'Flower not found'], 404);
         }
+        $flower['image_authors'] = $this->imageAuthorList((int) $flower['id']);
         Response::json(['data' => $this->present($flower)]);
+    }
+
+    /** [{file, added_by}] in the same order as "images". */
+    private function imageAuthorList(int $flowerId): array
+    {
+        $authors = Flower::imageAuthors($flowerId);
+
+        return array_map(
+            fn(string $file, string $addedBy): array => ['file' => $file, 'added_by' => $addedBy],
+            array_keys($authors),
+            array_values($authors)
+        );
     }
 
     /** GET /api/v1/regions */

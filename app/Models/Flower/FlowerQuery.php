@@ -123,7 +123,8 @@ class FlowerQuery
         . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::HEX_LABEL . ", " . Flower::SORT_ORDER_LABEL . ") VALUES (?, ?, ?)";
 
     public static string $InsertImage = "INSERT INTO " . Flower::FLOWER_IMAGES_TABLE_LABEL
-        . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::FILE_LABEL . ", " . Flower::SORT_ORDER_LABEL . ") VALUES (?, ?, ?)";
+        . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::FILE_LABEL . ", " . Flower::SORT_ORDER_LABEL
+        . ", " . Flower::ADDED_BY_LABEL . ") VALUES (?, ?, ?, ?)";   // one author per image
 
     public static string $InsertLink = "INSERT INTO " . Flower::FLOWER_LINKS_TABLE_LABEL
         . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::PLATFORM_ID_LABEL . ", " . Flower::URL_LABEL . ") VALUES (?, ?, ?)";
@@ -139,6 +140,14 @@ class FlowerQuery
 
     public static string $DeleteImage = "DELETE FROM " . Flower::FLOWER_IMAGES_TABLE_LABEL
         . " WHERE " . Flower::FLOWER_ID_LABEL . " = ? AND " . Flower::FILE_LABEL . " = ?";
+
+    public static string $UpdateImageAuthor = "UPDATE " . Flower::FLOWER_IMAGES_TABLE_LABEL
+        . " SET " . Flower::ADDED_BY_LABEL . " = ? WHERE " . Flower::FLOWER_ID_LABEL . " = ? AND " . Flower::FILE_LABEL . " = ?";
+
+    // ADMIN: who added each image (kept out of hydrate() so the public API does not expose it)
+    public static string $GetImageAuthorsByFlowerId = "SELECT " . Flower::FILE_LABEL . ", " . Flower::ADDED_BY_LABEL
+        . " FROM " . Flower::FLOWER_IMAGES_TABLE_LABEL . " WHERE " . Flower::FLOWER_ID_LABEL . " = ?"
+        . " ORDER BY " . Flower::SORT_ORDER_LABEL . ", " . Flower::ID_LABEL;
 
     public static string $NextImageOrder = "SELECT COALESCE(MAX(" . Flower::SORT_ORDER_LABEL . "), -1) + 1 FROM "
         . Flower::FLOWER_IMAGES_TABLE_LABEL . " WHERE " . Flower::FLOWER_ID_LABEL . " = ?";

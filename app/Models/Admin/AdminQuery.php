@@ -13,6 +13,10 @@ class AdminQuery
     public static string $GetByEmail = "SELECT * FROM " . Admin::TABLE_LABEL
         . " WHERE LOWER(" . Admin::EMAIL_LABEL . ") = LOWER(?)";
 
+    // Only id + username: never load the password hash just to show a name
+    public static string $GetUsernameById = "SELECT " . Admin::ID_LABEL . ", " . Admin::USERNAME_LABEL
+        . " FROM " . Admin::TABLE_LABEL . " WHERE " . Admin::ID_LABEL . " = ?";
+
     // INSERT / UPDATE
     /*public static string $Insert = "INSERT INTO " . Admin::TABLE_LABEL
         . " (" . Admin::USERNAME_LABEL . ", " . Admin::EMAIL_LABEL . ", " . Admin::PASSWORD_HASH_LABEL . ")"

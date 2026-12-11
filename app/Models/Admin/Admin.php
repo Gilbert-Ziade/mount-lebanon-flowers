@@ -26,6 +26,12 @@ class Admin
         return DbConnection::selectOne(AdminQuery::$GetByEmail, [$email]);
     }
 
+    /** [id, username] of an admin, or null. */
+    public static function findUsernameById(int $id): ?array
+    {
+        return DbConnection::selectOne(AdminQuery::$GetUsernameById, [$id]);
+    }
+
     //------------------------------------ Create (used by bin/create-admin.php only) ------------------------------------//
     /* TODO 
     public static function create(string $username, string $email, string $password): int

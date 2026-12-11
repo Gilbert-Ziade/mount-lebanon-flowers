@@ -65,6 +65,20 @@
     filter: blur(18px) saturate(1.1);
 }
 
+/* "Added by" badge on a gallery photo (only shown when the author is known) */
+.slide .added-by {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 1;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: .8rem;
+    line-height: 1.4
+}
+
 .thumbs {
     display: flex;
     gap: 8px;

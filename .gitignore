@@ -3,3 +3,5 @@
 
 seeds/
 storage/
+
+.DS_Store

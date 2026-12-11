@@ -42,6 +42,7 @@ class FlowerPageController
             'active' => 'catalog',
             'styles' => ['flower'],
             'flower' => $flower,
+            'imageAuthors' => Flower::imageAuthors((int) $flower['id']), // file => who added it
         ]);
     }
 }

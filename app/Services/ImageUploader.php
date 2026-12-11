@@ -19,7 +19,7 @@ class ImageUploader
 
     /**
      * Saves every valid file sent in <input type="file" name="$field[]" multiple>.
-     * @return string[] the new file names (what goes in the DB)
+     * @return array<int, string> new file names (what goes in the DB), keyed by upload position
      */
     public static function saveMany(string $field): array
     {
@@ -44,7 +44,7 @@ class ImageUploader
             }
             $base = bin2hex(random_bytes(8));
             if (self::process($tmp, $mime, $base)) {
-                $saved[] = $base . '.jpg';
+                $saved[$i] = $base . '.jpg';   // keyed by upload position (see the docblock)
             }
         }
         return $saved;

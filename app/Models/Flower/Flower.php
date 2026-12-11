@@ -55,6 +55,7 @@ class Flower
 
     public const PLATFORM_ID_LABEL = 'platform_id';
     public const PLATFORM_LABEL   = 'platform';
+    public const ADDED_BY_LABEL   = 'added_by';
 
     //------------------------------------ Get all flowers ------------------------------------//
     /** @return array<int, array> */
@@ -176,6 +177,17 @@ class Flower
         return $row === null ? null : self::hydrate([$row])[0];
     }
 
+    //------------------------------------ Who added each image (admin only) ------------------------------------//
+    /** @return array<string, string> file name => who added it ('' when unknown, e.g. old uploads) */
+    public static function imageAuthors(int $id): array
+    {
+        $authors = [];
+        foreach (DbConnection::select(FlowerQuery::$GetImageAuthorsByFlowerId, [$id]) as $r) {
+            $authors[$r[self::FILE_LABEL]] = (string) $r[self::ADDED_BY_LABEL];
+        }
+        return $authors;
+    }
+
     //------------------------------------ Create ------------------------------------//
     /** @param array $data keys: name, scientific_name, description, benefits, edible (0/1), season, location, instagram, regions[], colors[], images[] */
     public static function create(array $data): int
@@ -202,6 +214,8 @@ class Flower
     {
         $current = self::findById($id)['images'] ?? [];
         $data['remove_images'] = array_values(array_intersect($data['remove_images'] ?? [], $current));
+        // only this flower's own images can have their "added by" changed
+        $data['existing_authors'] = array_intersect_key($data['existing_authors'] ?? [], array_flip($current));
 
         DbConnection::transaction(function () use ($id, $data): void {
             DbConnection::execute(FlowerQuery::$Update, [
@@ -255,10 +269,6 @@ class Flower
         foreach ($data['colors'] as $i => $hex) {
             DbConnection::execute(FlowerQuery::$InsertColor, [$id, $hex, $i]);
         }
-        foreach ($data['images'] as $i => $file) {
-            DbConnection::execute(FlowerQuery::$InsertImage, [$id, $file, $i]);
-        }
-
         // replaces the "Instagram link" block
         foreach ($data['links'] ?? [] as $platformId => $url) {
             DbConnection::execute(FlowerQuery::$InsertLink, [$id, (int) $platformId, $url]);
@@ -268,9 +278,14 @@ class Flower
         foreach ($data['remove_images'] ?? [] as $file) {
             DbConnection::execute(FlowerQuery::$DeleteImage, [$id, $file]);
         }
+        // Each new image has its own "added by"
         $order = (int) DbConnection::scalar(FlowerQuery::$NextImageOrder, [$id]);
-        foreach ($data['new_images'] ?? [] as $file) {
-            DbConnection::execute(FlowerQuery::$InsertImage, [$id, $file, $order++]);
+        foreach ($data['new_images'] ?? [] as $image) {          // ['file' => ..., 'added_by' => ...]
+            DbConnection::execute(FlowerQuery::$InsertImage, [$id, $image['file'], $order++, $image['added_by']]);
+        }
+        // Existing images whose "added by" was edited: file => name
+        foreach ($data['existing_authors'] ?? [] as $file => $addedBy) {
+            DbConnection::execute(FlowerQuery::$UpdateImageAuthor, [$addedBy, $id, (string) $file]);
         }
     }
 

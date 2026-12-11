@@ -48,19 +48,25 @@
                     <b>Current images</b> <span class="sci">(tick the ones to remove; the first is the main image)</span>
                     <div class="img-list">
                         <?php foreach ($edit['images'] as $file): ?>
-                            <label class="img-item">
+                            <div class="img-item">
                                 <img src="<?= e(image_src($file)) ?>" alt="">
-                                <span><input type="checkbox" name="remove_images[]" value="<?= e($file) ?>"> Remove</span>
-                            </label>
+                                <label class="img-by">Added by
+                                    <input name="existing_added_by[<?= e($file) ?>]" maxlength="120"
+                                        placeholder="unknown" value="<?= e($imageAuthors[$file] ?? '') ?>">
+                                </label>
+                                <label class="img-remove"><input type="checkbox" name="remove_images[]" value="<?= e($file) ?>"> Remove</label>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>
             <?php endif; ?>
             <label class="full"><?= $edit ? 'Add more images' : 'Images' ?> (you can select several)
                 <div class="scroll">
-                    <input type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+                    <input type="file" name="images[]" id="image-input" accept="image/jpeg,image/png,image/webp" multiple>
                 </div>
             </label>
+            <?php /* Filled by assets/js/admin.js: one row per selected file, with its own "Added by" */ ?>
+            <div class="full upload-list" id="upload-list" data-default-author="<?= e($currentAdmin ?? '') ?>" hidden></div>
             <label class="full">Description<textarea name="description" rows="2"><?= e($edit['description'] ?? '') ?></textarea></label>
             <label class="full">Benefits<textarea name="benefits" rows="2"><?= e($edit['benefits'] ?? '') ?></textarea></label>
         </div>
@@ -102,3 +108,4 @@
         </tbody>
     </table>
 </div>
+<script src="<?= e(asset('js/admin.js')) ?>" defer></script>
