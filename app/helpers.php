@@ -30,10 +30,18 @@ function url(string $path = '/'): string
     return rtrim((string) config('base_url', ''), '/') . '/' . ltrim($path, '/');
 }
 
-/** Build a URL to a file inside public/assets: asset('css/base.css') */
+/**
+ * Build a URL to a file inside public/assets: asset('css/base.css').
+ * Adds ?v=<last modified time>, so a changed file gets a new URL and browsers
+ * (mobile ones especially) stop reusing the old copy.
+ */
 function asset(string $path): string
 {
-    return url('assets/' . ltrim($path, '/'));
+    $path = ltrim($path, '/');
+    $file = BASE_PATH . '/public/assets/' . $path;
+    $version = is_file($file) ? filemtime($file) : false;
+
+    return url('assets/' . $path) . ($version !== false ? '?v=' . $version : '');
 }
 
 /** Generated flower illustration used as a placeholder image (variant 0..2). */
