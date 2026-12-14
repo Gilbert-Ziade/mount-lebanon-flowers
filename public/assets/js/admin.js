@@ -91,3 +91,35 @@
   // A new selection replaces the old one, so every "Added by" starts from the admin's username.
   input.addEventListener('change', function () { render(null); });
 })();
+
+// Colors field: shows a swatch for each color as you type it (hex or CSS name).
+// Anything the browser does not recognise is shown in red, so typos are visible before saving.
+(function () {
+  var input = document.querySelector('input[name="colors"]');
+  var preview = document.getElementById('color-preview');
+  if (!input || !preview) return;
+
+  function render() {
+    preview.innerHTML = '';
+    input.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (value) {
+      var valid = window.CSS && typeof CSS.supports === 'function' ? CSS.supports('color', value) : true;
+
+      var chip = document.createElement('span');
+      chip.className = 'color-chip' + (valid ? '' : ' invalid');
+
+      var swatch = document.createElement('span');
+      swatch.className = 'color-swatch';
+      if (valid) swatch.style.background = value;
+
+      var text = document.createElement('span');
+      text.textContent = valid ? value : value + ' (unknown color)';
+
+      chip.appendChild(swatch);
+      chip.appendChild(text);
+      preview.appendChild(chip);
+    });
+  }
+
+  input.addEventListener('input', render);
+  render();
+})();

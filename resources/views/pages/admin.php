@@ -28,7 +28,8 @@
                     </label>
                 <?php endforeach; ?>
             </fieldset>
-            <label>Colors (hex, comma separated)<input name="colors" placeholder="#e8a1c4, #ffffff" value="<?= e(implode(', ', $edit['colors'] ?? [])) ?>"></label>
+            <label>Colors (comma separated)<input name="colors" placeholder="#e8a1c4, #ffffff" value="<?= e(implode(', ', $edit['colors'] ?? [])) ?>"></label>
+            <div class="full color-preview" id="color-preview" aria-live="polite"></div>
             <label>Edible
                 <select name="edible">
                     <option value="true" <?= !empty($edit['edible']) ? 'selected' : '' ?>>Yes</option>

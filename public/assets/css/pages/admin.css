@@ -162,6 +162,41 @@ td {
     font-size: .85rem
 }
 
+/* Colors typed in the flower form: one chip per color (filled by assets/js/admin.js) */
+.color-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.color-preview:empty {
+    display: none
+}
+
+.color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px 3px 4px;
+    font-size: .85rem
+}
+
+.color-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    flex: 0 0 auto
+}
+
+.color-chip.invalid {
+    color: #a33;
+    border-color: #e0a0a0
+}
+
 .region-pick {
     border: 1px solid var(--line);
     border-radius: 10px;

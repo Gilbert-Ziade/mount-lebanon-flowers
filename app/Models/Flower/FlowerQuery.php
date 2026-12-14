@@ -65,7 +65,7 @@ class FlowerQuery
 
     public static function GetColorsByFlowerIds(int $count): string
     {
-        return "SELECT " . Flower::FLOWER_ID_LABEL . ", " . Flower::HEX_LABEL
+        return "SELECT " . Flower::FLOWER_ID_LABEL . ", " . Flower::COLOR_LABEL
             . " FROM " . Flower::FLOWER_COLORS_TABLE_LABEL
             . " WHERE " . Flower::FLOWER_ID_LABEL . " IN (" . self::Placeholders($count) . ")"
             . " ORDER BY " . Flower::SORT_ORDER_LABEL . ", " . Flower::ID_LABEL;
@@ -120,7 +120,7 @@ class FlowerQuery
         . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::REGION_ID_LABEL . ") VALUES (?, ?)";
 
     public static string $InsertColor = "INSERT INTO " . Flower::FLOWER_COLORS_TABLE_LABEL
-        . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::HEX_LABEL . ", " . Flower::SORT_ORDER_LABEL . ") VALUES (?, ?, ?)";
+        . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::COLOR_LABEL . ", " . Flower::SORT_ORDER_LABEL . ") VALUES (?, ?, ?)";
 
     public static string $InsertImage = "INSERT INTO " . Flower::FLOWER_IMAGES_TABLE_LABEL
         . " (" . Flower::FLOWER_ID_LABEL . ", " . Flower::FILE_LABEL . ", " . Flower::SORT_ORDER_LABEL

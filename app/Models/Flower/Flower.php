@@ -48,7 +48,7 @@ class Flower
     // ---- columns of the related tables ----
     public const FLOWER_ID_LABEL  = 'flower_id';
     public const REGION_ID_LABEL  = 'region_id';
-    public const HEX_LABEL        = 'hex';
+    public const COLOR_LABEL        = 'color';
     public const FILE_LABEL       = 'file';
     public const SORT_ORDER_LABEL = 'sort_order';
     public const URL_LABEL        = 'url';
@@ -139,7 +139,7 @@ class Flower
         }
 
         foreach (DbConnection::select(FlowerQuery::GetColorsByFlowerIds($count), $ids) as $r) {
-            $colors[(int) $r[self::FLOWER_ID_LABEL]][] = $r[self::HEX_LABEL];
+            $colors[(int) $r[self::FLOWER_ID_LABEL]][] = $r[self::COLOR_LABEL];
         }
 
         foreach (DbConnection::select(FlowerQuery::GetImagesByFlowerIds($count), $ids) as $r) {
@@ -266,8 +266,8 @@ class Flower
         foreach ($data['regions'] as $name) {
             DbConnection::execute(FlowerQuery::$InsertRegionLink, [$id, Region::findOrCreate($name)]);
         }
-        foreach ($data['colors'] as $i => $hex) {
-            DbConnection::execute(FlowerQuery::$InsertColor, [$id, $hex, $i]);
+        foreach ($data['colors'] as $i => $color) {
+            DbConnection::execute(FlowerQuery::$InsertColor, [$id, $color, $i]);
         }
         // replaces the "Instagram link" block
         foreach ($data['links'] ?? [] as $platformId => $url) {
